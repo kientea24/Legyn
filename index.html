@@ -6,8 +6,56 @@
     <title>LEGYN - Community Built</title>
     <link rel="stylesheet" href="legyn-app/cyberpunk-style.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <noscript>
+        <style>
+            #loading-screen {
+                display: none;
+            }
+
+            body {
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+        </style>
+    </noscript>
 </head>
-<body>
+<body class="is-loading">
+    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Loading Legyn">
+        <div class="loading-screen__ambient"></div>
+        <div class="loading-screen__spinner" aria-hidden="true">
+            <svg class="loading-screen__rings" viewBox="0 0 240 240">
+                <defs>
+                    <linearGradient id="loaderGradientOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FB5562"></stop>
+                        <stop offset="50%" stop-color="#CE4967"></stop>
+                        <stop offset="100%" stop-color="#7254F0"></stop>
+                    </linearGradient>
+                    <linearGradient id="loaderGradientInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#A13644"></stop>
+                        <stop offset="50%" stop-color="#FB5562"></stop>
+                        <stop offset="100%" stop-color="#8245A5"></stop>
+                    </linearGradient>
+                    <filter id="loaderGlow">
+                        <feGaussianBlur stdDeviation="4.5" result="coloredBlur"></feGaussianBlur>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <circle class="loading-ring loading-ring--track" cx="120" cy="120" r="58"></circle>
+                <circle class="loading-ring loading-ring--track loading-ring--track-inner" cx="120" cy="120" r="48"></circle>
+                <circle class="loading-ring loading-ring--outer" cx="120" cy="120" r="58" pathLength="100"></circle>
+                <circle class="loading-ring loading-ring--middle" cx="120" cy="120" r="48" pathLength="100"></circle>
+                <circle class="loading-ring loading-ring--progress" cx="120" cy="120" r="38" data-loading-meter></circle>
+            </svg>
+            <div class="loading-screen__counter">
+                <span data-loading-number>0</span>
+            </div>
+        </div>
+        <p class="loading-screen__brand">LEGYN</p>
+        <p class="loading-screen__caption" data-loading-status>Loading the network</p>
+    </div>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">

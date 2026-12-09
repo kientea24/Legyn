@@ -26,6 +26,151 @@ body {
   line-height: 1.6;
 }
 
+body.is-loading {
+  overflow: hidden;
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #0e0c0d;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-screen__ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(251, 85, 98, 0.07) 0%, rgba(251, 85, 98, 0.03) 12%, transparent 28%),
+    radial-gradient(circle at 50% 50%, rgba(114, 84, 240, 0.08) 0%, transparent 32%);
+}
+
+.loading-screen__spinner {
+  position: relative;
+  z-index: 1;
+  width: min(36vw, 240px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.loading-screen__rings {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(251, 85, 98, 0.22));
+}
+
+.loading-ring {
+  fill: none;
+  transform-origin: 120px 120px;
+  stroke-linecap: round;
+}
+
+.loading-ring--track {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 2.5;
+}
+
+.loading-ring--track-inner {
+  opacity: 0.7;
+}
+
+.loading-ring--outer {
+  stroke: url(#loaderGradientOuter);
+  stroke-width: 4.5;
+  stroke-dasharray: 72 28;
+  animation: legyn-loader-spin 2.8s linear infinite;
+  filter: url(#loaderGlow);
+}
+
+.loading-ring--middle {
+  stroke: url(#loaderGradientInner);
+  stroke-width: 3.5;
+  stroke-dasharray: 58 42;
+  animation: legyn-loader-spin-reverse 2.2s linear infinite;
+  filter: url(#loaderGlow);
+}
+
+.loading-ring--progress {
+  stroke: #fb5562;
+  stroke-width: 4.5;
+  stroke-dasharray: 239;
+  stroke-dashoffset: 239;
+  transform: rotate(-90deg);
+  filter: url(#loaderGlow);
+  transition: stroke-dashoffset 0.18s ease-out;
+}
+
+.loading-screen__counter {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.45rem, 3.1vw, 2rem);
+  font-weight: 700;
+  color: #fb5562;
+  text-shadow: 0 0 12px rgba(251, 85, 98, 0.7);
+  background: radial-gradient(circle, rgba(251, 85, 98, 0.08) 0%, rgba(14, 12, 13, 0.94) 72%);
+  box-shadow: 0 0 35px rgba(251, 85, 98, 0.15);
+}
+
+.loading-screen__brand,
+.loading-screen__caption {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+}
+
+.loading-screen__brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.48em;
+  color: rgba(255, 255, 255, 0.74);
+  padding-left: 0.48em;
+}
+
+.loading-screen__caption {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+@keyframes legyn-loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes legyn-loader-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 /* Navigation */
 .navbar {
   position: fixed;
@@ -2612,6 +2757,38 @@ body {
   color: var(--neon-white);
   border-bottom-color: var(--neon-cyan);
   text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .loading-screen__spinner {
+    width: min(52vw, 220px);
+  }
+
+  .loading-screen__counter {
+    width: 70px;
+    height: 70px;
+    font-size: 1.35rem;
+  }
+
+  .loading-screen__brand {
+    font-size: 0.82rem;
+    letter-spacing: 0.38em;
+  }
+
+  .loading-screen__caption {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen,
+  .loading-ring--outer,
+  .loading-ring--middle,
+  .loading-ring--progress {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Responsive Design for Mission Statement Page */

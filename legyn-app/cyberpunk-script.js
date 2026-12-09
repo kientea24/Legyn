@@ -1,5 +1,113 @@
 // Cyberpunk 2077 Landing Page JavaScript
 
+function initializeLoadingScreen() {
+    const loadingScreen = document.getElementById('loading-screen');
+    const loadingNumber = document.querySelector('[data-loading-number]');
+    const loadingMeter = document.querySelector('[data-loading-meter]');
+    const loadingStatus = document.querySelector('[data-loading-status]');
+
+    if (!loadingScreen || !loadingNumber || !loadingMeter || !loadingStatus) {
+        document.body.classList.remove('is-loading');
+        return;
+    }
+
+    const circumference = 2 * Math.PI * 38;
+    const minimumVisibleMs = 1800;
+    const fallbackFinishMs = 4200;
+    const statuses = [
+        'Loading the network',
+        'Connecting builders',
+        'Syncing opportunities',
+        'Preparing your launchpad'
+    ];
+    const startTime = performance.now();
+    let displayedProgress = 0;
+    let targetProgress = 0;
+    let rafId = null;
+    let hasFinished = false;
+
+    loadingMeter.style.strokeDasharray = `${circumference}`;
+    loadingMeter.style.strokeDashoffset = `${circumference}`;
+
+    function applyProgress(value) {
+        displayedProgress = value;
+        loadingNumber.textContent = `${Math.round(value)}`;
+        loadingMeter.style.strokeDashoffset = `${circumference * (1 - value / 100)}`;
+
+        const statusIndex = Math.min(
+            statuses.length - 1,
+            Math.floor(value / 28)
+        );
+        loadingStatus.textContent = statuses[statusIndex];
+    }
+
+    function animateProgress() {
+        displayedProgress += (targetProgress - displayedProgress) * 0.12;
+
+        if (Math.abs(targetProgress - displayedProgress) < 0.08) {
+            displayedProgress = targetProgress;
+        }
+
+        applyProgress(displayedProgress);
+
+        if (displayedProgress !== targetProgress) {
+            rafId = window.requestAnimationFrame(animateProgress);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function setTargetProgress(value) {
+        targetProgress = Math.max(targetProgress, Math.min(value, 100));
+        if (!rafId) {
+            rafId = window.requestAnimationFrame(animateProgress);
+        }
+    }
+
+    const stagedProgress = window.setInterval(() => {
+        if (targetProgress >= 92) {
+            window.clearInterval(stagedProgress);
+            return;
+        }
+
+        setTargetProgress(targetProgress + 7 + Math.random() * 8);
+    }, 120);
+
+    function finishLoader() {
+        if (hasFinished) {
+            return;
+        }
+
+        hasFinished = true;
+        window.clearInterval(stagedProgress);
+        setTargetProgress(100);
+        loadingStatus.textContent = 'Welcome to Legyn';
+        document.body.classList.remove('is-loading');
+
+        window.setTimeout(() => {
+            loadingScreen.classList.add('is-hidden');
+            loadingScreen.addEventListener('transitionend', () => {
+                loadingScreen.remove();
+            }, { once: true });
+        }, 220);
+    }
+
+    function queueFinish() {
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(minimumVisibleMs - elapsed, 0);
+        window.setTimeout(finishLoader, remaining);
+    }
+
+    setTargetProgress(8);
+
+    if (document.readyState === 'complete') {
+        queueFinish();
+    } else {
+        window.addEventListener('load', queueFinish, { once: true });
+        window.setTimeout(queueFinish, fallbackFinishMs);
+    }
+}
+
 // View Mission Statement function
 function viewMissionStatement() {
     // Create modal overlay
@@ -313,6 +421,8 @@ window.closeReferralForm = function() {
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+    initializeLoadingScreen();
+
     // Open referral form when visiting with #request-referral (shareable link)
     if (window.location.hash === '#request-referral') {
         setTimeout(function() {
@@ -923,4 +1033,3 @@ function animateAlphabetCycle(element) {
 
     resetTimer();
 })();
-
