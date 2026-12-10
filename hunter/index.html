@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://esm.sh; img-src 'self' data: https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Hunter. Find your next mission. Build for startups. Earn cash, crypto, equity, or pay it forward. A tool by Legyn."
+    />
+    <title>Hunter | Find Your Next Mission</title>
+    <meta name="theme-color" content="#08090d" />
+    <link rel="icon" type="image/svg+xml" href="hunter-mark.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="hunter.css" />
+    <link rel="stylesheet" href="detail.css" />
+  </head>
+  <body>
+    <canvas
+      id="hunter-particles"
+      class="particle-field"
+      aria-hidden="true"
+    ></canvas>
+    <div class="ambient-light" aria-hidden="true"></div>
+    <a class="skip" href="#content">Skip to bounties</a>
+    <header class="topbar">
+      <div class="brand-family">
+        <a class="brand" href="index.html" aria-label="Hunter home">
+          <span class="brand-wordmark"
+            >HUNTER<span class="brand-signal">.</span></span
+          >
+        </a>
+        <a class="product-parent" href="../index.html">by Legyn</a>
+      </div>
+      <nav aria-label="Main">
+        <a href="#board">Bounty board</a
+        ><button data-action="workspace" class="text-button">
+          My workspace</button
+        ><button data-action="account" id="account-button" class="outline">
+          Sign in</button
+        ><button data-action="post" class="primary">
+          Submit bounty <span>+</span>
+        </button>
+      </nav>
+    </header>
+    <div id="environment" class="environment" role="status"></div>
+    <main id="content">
+      <section
+        id="bounty-detail"
+        class="bounty-detail"
+        hidden
+        aria-labelledby="bounty-page-title"
+      ></section>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE COMMUNITY IS YOUR UNFAIR ADVANTAGE</p>
+          <h1>GOOD WORK.<br />GREAT <span>HUNTING.</span></h1>
+          <div class="hero-actions">
+            <a href="#board" class="primary">Explore bounties</a
+            ><button data-action="post" class="text-button">
+              Have work to get done? Submit a bounty
+            </button>
+          </div>
+          <div class="reward-legend">
+            <span>Cash</span><span>Crypto</span><span>Equity</span
+            ><span>Pay it forward</span>
+          </div>
+        </div>
+        <div class="radar" aria-hidden="true">
+          <div class="radar-orbit"></div>
+          <div class="crosshair"></div>
+          <span class="radar-dot dot-one"></span
+          ><span class="radar-dot dot-two"></span
+          ><span class="radar-dot dot-three"></span>
+        </div>
+      </section>
+      <section class="board-layout" id="board">
+        <aside class="sidebar">
+          <label for="search">Search bounties</label
+          ><input
+            type="search"
+            id="search"
+            placeholder="Title, startup, or skill"
+          />
+          <fieldset id="categories">
+            <legend>Discipline</legend>
+            <button data-category="All" aria-pressed="true" class="selected">
+              All disciplines <span>+</span></button
+            ><button data-category="Development" aria-pressed="false">
+              Development</button
+            ><button data-category="Design" aria-pressed="false">Design</button
+            ><button data-category="Content" aria-pressed="false">
+              Content</button
+            ><button data-category="Marketing" aria-pressed="false">
+              Marketing</button
+            ><button data-category="Other" aria-pressed="false">Other</button>
+          </fieldset>
+          <label for="reward-filter">Reward</label
+          ><select id="reward-filter">
+            <option value="all">Any reward</option>
+            <option value="cash">Cash</option>
+            <option value="crypto">Crypto</option>
+            <option value="equity">Equity</option>
+            <option value="volunteer">Pay it forward</option>
+          </select>
+          <button
+            id="pay-forward-filter"
+            class="outline pay-forward-filter"
+            aria-pressed="false"
+          >
+            Pay It Forward only
+          </button>
+        </aside>
+        <div class="board-main">
+          <div class="board-heading">
+            <span id="result-count" role="status">Loading bounties…</span>
+            <label class="sort-label"
+              >Sort by<select id="sort">
+                <option value="community">Pay It Forward first</option>
+                <option value="newest">Newest first</option>
+                <option value="deadline">Closing soon</option>
+              </select></label
+            >
+          </div>
+          <div id="cards" class="card-grid" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="host-strip">
+        <div>
+          <p class="eyebrow">FOUNDERS, MEET YOUR NEXT COLLABORATOR</p>
+          <h2>Your next big thing<br />starts with a bounty.</h2>
+        </div>
+        <div>
+          <p>
+            Tell us what you need and what you can offer. The Core team reviews
+            every host before their bounty goes live.
+          </p>
+          <button data-action="post" class="primary">
+            Submit a bounty <span>+</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="index.html" aria-label="Hunter home"
+        ><span class="brand-wordmark"
+          >HUNTER<span class="brand-signal">.</span></span
+        ></a
+      >
+      <p>Build in public. Pay it forward.</p>
+      <a class="product-parent" href="../index.html">A tool by Legyn</a>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <span class="eyebrow">HUNTER / MISSION CONTROL</span
+        ><button
+          id="close-dialog"
+          class="icon-button"
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <noscript
+      ><p class="environment">
+        Enable JavaScript to browse and submit bounties.
+      </p></noscript
+    >
+    <script type="module" src="app.js"></script>
+    <script type="module" src="atmosphere.js"></script>
+  </body>
+</html>

@@ -436,78 +436,31 @@ document.addEventListener('DOMContentLoaded', function() {
         navbar.classList.add('transparent');
     }
     
-    // Bounty Board Functionality - COMING SOON (currently disabled)
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const bountyCards = document.querySelectorAll('.bounty-card');
-    const sortSelect = document.querySelector('.sort-select');
-    const claimButtons = document.querySelectorAll('.bounty-claim-btn');
     
-    // Disabled for coming soon - Filter bounties by category
-    /*
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Update active state
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            
-            const filter = this.getAttribute('data-filter');
-            
-            bountyCards.forEach(card => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.5s ease';
-                } else {
-                    card.style.display = 'none';
-                }
+    // Homepage and Hunter keep separate card layouts; these are the homepage's preview cards.
+    const bountyBoard = document.querySelector('#bounties');
+    if (bountyBoard) {
+        const cards = Array.from(bountyBoard.querySelectorAll('.bounty-card'));
+        const filters = bountyBoard.querySelectorAll('.filter-btn');
+        filters.forEach(button => {
+            button.addEventListener('click', () => {
+                filters.forEach(filter => {
+                    filter.classList.toggle('active', filter === button);
+                    filter.setAttribute('aria-pressed', String(filter === button));
+                });
+                cards.forEach(card => {
+                    card.style.display = button.dataset.filter === 'all' || card.dataset.category === button.dataset.filter ? '' : 'none';
+                });
             });
+            button.setAttribute('aria-pressed', String(button.classList.contains('active')));
         });
-    });
-    */
-    
-    // Disabled for coming soon - Sort bounties
-    /*
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            const sortValue = this.value;
-            const bountiesGrid = document.querySelector('.bounties-grid');
-            const cards = Array.from(bountyCards);
-            
-            cards.sort((a, b) => {
-                if (sortValue === 'reward') {
-                    const aReward = parseFloat(a.querySelector('.reward-amount').textContent.replace('$', '').replace(',', ''));
-                    const bReward = parseFloat(b.querySelector('.reward-amount').textContent.replace('$', '').replace(',', ''));
-                    return bReward - aReward;
-                } else if (sortValue === 'urgent') {
-                    const urgencyOrder = { 'urgent': 0, 'high': 1, 'medium': 2, 'low': 3 };
-                    const aUrgency = a.querySelector('.bounty-urgency').className.split(' ')[1];
-                    const bUrgency = b.querySelector('.bounty-urgency').className.split(' ')[1];
-                    return urgencyOrder[aUrgency] - urgencyOrder[bUrgency];
-                }
-                return 0;
-            });
-            
-            // Re-append sorted cards
-            cards.forEach(card => {
-                bountiesGrid.appendChild(card);
+        cards.forEach(card => {
+            card.addEventListener('toggle', () => {
+                if (card.open) cards.forEach(other => { if (other !== card) other.open = false; });
             });
         });
     }
-    */
-    
-    // Disabled for coming soon - Intercept bounty claim -> open lead form
-    /*
-    claimButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (typeof window.openLeadForm === 'function') {
-                const title = this.closest('.bounty-card')?.querySelector('.bounty-title')?.textContent?.trim() || 'Bounty Claim';
-                window.openLeadForm(`Claim Bounty: ${title}`);
-            }
-        }, { capture: true });
-    });
-    */
-    
+
     // Mobile Navigation Toggle
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
@@ -692,7 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Global CTA interception: open form for all buttons except mission button and modal-internal buttons
     document.querySelectorAll('button').forEach(btn => {
         const isMission = btn.classList.contains('mission-btn');
-        if (isMission) return; // leave mission statement button alone
+        if (isMission || btn.closest('#bounties')) return;
 
         btn.addEventListener('click', function(e) {
             // Ignore clicks from within existing modals or if this is a modal close
@@ -958,7 +911,7 @@ function animateAlphabetCycle(element) {
 
 // Values Carousel
 (function() {
-    var ADVANCE_MS = 4200;
+    var ADVANCE_MS = 5500;
     var activeIndex = 0;
     var timer = null;
 

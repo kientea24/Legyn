@@ -4,11 +4,13 @@
   "description": "Cyberpunk 2077 inspired landing page for LEGYN community",
   "main": "../index.html",
   "scripts": {
-    "dev": "live-server .. --port=3000 --open=index.html --no-browser",
-    "start": "live-server .. --port=3000 --open=index.html",
+    "dev": "node scripts/preview.mjs",
+    "start": "node scripts/preview.mjs",
     "dev:agenda": "cd ../Legyn_agenda && npm run dev",
     "build": "echo 'No build process needed for static files'",
-    "lint": "echo 'No linting configured'"
+    "lint": "echo 'No linting configured'",
+    "test:hunter": "node tests/hunter-security.mjs && node --test tests/hunter-board.mjs",
+    "test:preview": "node --test tests/preview.mjs"
   },
   "keywords": [
     "cyberpunk",
@@ -20,7 +22,7 @@
   "author": "LEGYN Community",
   "license": "MIT",
   "devDependencies": {
-    "live-server": "^1.2.2"
+    "@electric-sql/pglite": "^0.6.3"
   },
   "repository": {
     "type": "git",

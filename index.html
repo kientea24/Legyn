@@ -60,12 +60,13 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="/" style="text-decoration: none;">
+                <a href="index.html" style="text-decoration: none;" aria-label="Legyn homepage">
                     <span class="logo-text">LEGYN</span>
                     <span class="logo-subtitle">// COMMUNITY BUILT</span>
                 </a>
             </div>
             <div class="nav-menu">
+                <a href="hunter/index.html" class="nav-link">HUNTER</a>
                 <!--
                 <a href="#bounties" class="nav-link">BOUNTIES</a>
                 <a href="legyn-app/projects.html" class="nav-link">PROJECTS</a>
@@ -240,232 +241,100 @@
         </div>
     </section>
 
-    <!-- Bounties Section -->
-    <section id="bounties" class="bounties">
+    <!-- Homepage bounty previews use a separate presentation from Hunter. -->
+    <section id="bounties" class="bounties" aria-labelledby="home-bounties-title">
         <div class="section-container">
-            <h2 class="section-title">
-                <span class="title-line">//</span>
-                BOUNTY BOARD
-                <span class="title-line">//</span>
-            </h2>
-            <div class="bounties-header">
-                <div class="bounties-filters">
-                    <button class="filter-btn active" data-filter="all">ALL</button>
-                    <button class="filter-btn" data-filter="development">DEVELOPMENT</button>
-                    <button class="filter-btn" data-filter="design">DESIGN</button>
-                    <button class="filter-btn" data-filter="marketing">MARKETING</button>
-                    <button class="filter-btn" data-filter="bug">BUG FIX</button>
-                </div>
-                <div class="bounties-sort">
-                    <select class="sort-select">
-                        <option value="reward">Highest Reward</option>
-                        <option value="newest">Newest First</option>
-                        <option value="urgent">Most Urgent</option>
-                    </select>
-                </div>
+            <div class="bounties-heading">
+                <h2 id="home-bounties-title">Bounties<span class="bounties-heading-period" aria-hidden="true">.</span></h2>
+                <a class="bounties-view-all" href="hunter/index.html">View all in Hunter</a>
+            </div>
+            <div class="bounties-filters" role="group" aria-label="Filter bounties by discipline">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-filter="development" aria-pressed="false">Development</button>
+                <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+                <button class="filter-btn" data-filter="content" aria-pressed="false">Content</button>
+                <button class="filter-btn" data-filter="marketing" aria-pressed="false">Marketing</button>
             </div>
             <div class="bounties-grid">
-                <div class="bounty-card" data-category="development">
-                    <div class="bounty-header">
-                        <div class="bounty-project">
-                            <span class="project-name">NeuroLink AI</span>
-                            <span class="bounty-urgency urgent">URGENT</span>
-                        </div>
-                        <div class="bounty-reward">
-                            <span class="reward-amount">$500</span>
-                            <span class="reward-type">USD</span>
-                        </div>
+                <details class="bounty-card" data-category="design">
+                    <summary class="bounty-summary">
+                        <div class="bounty-topline"><span class="bounty-company">Community Garden</span><span class="bounty-discipline">Design</span></div>
+                        <h3 class="bounty-title">A landing page for a neighborhood with a vision</h3>
+                        <div class="bounty-summary-footer"><span class="bounty-reward">Pay it forward</span><span class="bounty-expand-label"><span class="bounty-expand-closed">View brief</span><span class="bounty-expand-open">Close brief</span><span class="bounty-plus" aria-hidden="true">+</span></span></div>
+                    </summary>
+                    <div class="bounty-brief">
+                        <p>Design an accessible landing page for a neighborhood community project. Help people discover the initiative and get involved.</p>
+                        <div class="bounty-brief-skills">Web design / Accessibility / Community</div>
+                        <a class="bounty-hunt" href="hunter/index.html?bounty=demo-volunteer">Hunt bounty</a>
                     </div>
-                    <h3 class="bounty-title">Implement WebSocket Real-time Data Sync</h3>
-                    <p class="bounty-description">Need to implement WebSocket connection for real-time data synchronization between neural interface and cloud backend.</p>
-                    <div class="bounty-tags">
-                        <span class="bounty-tag">WebSocket</span>
-                        <span class="bounty-tag">Node.js</span>
-                        <span class="bounty-tag">Real-time</span>
-                    </div>
-                    <div class="bounty-footer">
-                        <div class="bounty-stats">
-                            <span class="stat-item">
-                                <span class="stat-icon">👤</span>
-                                <span>3 applicants</span>
-                            </span>
-                            <span class="stat-item">
-                                <span class="stat-icon">⏰</span>
-                                <span>2 days left</span>
-                            </span>
-                        </div>
-                        <button class="bounty-claim-btn">CLAIM BOUNTY</button>
-                    </div>
-                </div>
+                </details>
 
-                <div class="bounty-card" data-category="bug">
-                    <div class="bounty-header">
-                        <div class="bounty-project">
-                            <span class="project-name">CyberVault</span>
-                            <span class="bounty-urgency high">HIGH</span>
-                        </div>
-                        <div class="bounty-reward">
-                            <span class="reward-amount">300</span>
-                            <span class="reward-type">POINTS</span>
-                        </div>
+                <details class="bounty-card" data-category="development">
+                    <summary class="bounty-summary">
+                        <div class="bounty-topline"><span class="bounty-company">Orbit Labs</span><span class="bounty-discipline">Development</span></div>
+                        <h3 class="bounty-title">Build an API that connects the dots</h3>
+                        <div class="bounty-summary-footer"><span class="bounty-reward">1,500 USD</span><span class="bounty-expand-label"><span class="bounty-expand-closed">View brief</span><span class="bounty-expand-open">Close brief</span><span class="bounty-plus" aria-hidden="true">+</span></span></div>
+                    </summary>
+                    <div class="bounty-brief">
+                        <p>Build a documented API that connects a startup’s product data. Include working endpoints, basic tests, and a short handover guide.</p>
+                        <div class="bounty-brief-skills">TypeScript / API / PostgreSQL</div>
+                        <a class="bounty-hunt" href="hunter/index.html?bounty=demo-api">Hunt bounty</a>
                     </div>
-                    <h3 class="bounty-title">Fix Memory Leak in Encryption Module</h3>
-                    <p class="bounty-description">Critical memory leak occurring in the AES-256 encryption module during batch processing operations.</p>
-                    <div class="bounty-tags">
-                        <span class="bounty-tag">C++</span>
-                        <span class="bounty-tag">Memory Management</span>
-                        <span class="bounty-tag">Security</span>
-                    </div>
-                    <div class="bounty-footer">
-                        <div class="bounty-stats">
-                            <span class="stat-item">
-                                <span class="stat-icon">👤</span>
-                                <span>5 applicants</span>
-                            </span>
-                            <span class="stat-item">
-                                <span class="stat-icon">⏰</span>
-                                <span>1 day left</span>
-                            </span>
-                        </div>
-                        <button class="bounty-claim-btn">CLAIM BOUNTY</button>
-                    </div>
-                </div>
+                </details>
 
-                <div class="bounty-card" data-category="design">
-                    <div class="bounty-header">
-                        <div class="bounty-project">
-                            <span class="project-name">QuantumOS</span>
-                            <span class="bounty-urgency medium">MEDIUM</span>
-                        </div>
-                        <div class="bounty-reward">
-                            <span class="reward-amount">$250</span>
-                            <span class="reward-type">USD</span>
-                        </div>
+                <details class="bounty-card" data-category="design">
+                    <summary class="bounty-summary">
+                        <div class="bounty-topline"><span class="bounty-company">Forma</span><span class="bounty-discipline">Design</span></div>
+                        <h3 class="bounty-title">Give a climate startup its visual identity</h3>
+                        <div class="bounty-summary-footer"><span class="bounty-reward">800 USDC on Solana</span><span class="bounty-expand-label"><span class="bounty-expand-closed">View brief</span><span class="bounty-expand-open">Close brief</span><span class="bounty-plus" aria-hidden="true">+</span></span></div>
+                    </summary>
+                    <div class="bounty-brief">
+                        <p>Create a visual identity for a climate startup, including a logo, color palette, typography, and reusable design files.</p>
+                        <div class="bounty-brief-skills">Figma / Branding / Visual design</div>
+                        <a class="bounty-hunt" href="hunter/index.html?bounty=demo-design">Hunt bounty</a>
                     </div>
-                    <h3 class="bounty-title">Design New Dashboard UI Components</h3>
-                    <p class="bounty-description">Create cyberpunk-themed UI components for the quantum computing dashboard including charts and data visualizations.</p>
-                    <div class="bounty-tags">
-                        <span class="bounty-tag">Figma</span>
-                        <span class="bounty-tag">UI/UX</span>
-                        <span class="bounty-tag">Dashboard</span>
-                    </div>
-                    <div class="bounty-footer">
-                        <div class="bounty-stats">
-                            <span class="stat-item">
-                                <span class="stat-icon">👤</span>
-                                <span>8 applicants</span>
-                            </span>
-                            <span class="stat-item">
-                                <span class="stat-icon">⏰</span>
-                                <span>5 days left</span>
-                            </span>
-                        </div>
-                        <button class="bounty-claim-btn">CLAIM BOUNTY</button>
-                    </div>
-                </div>
+                </details>
 
-                <div class="bounty-card" data-category="marketing">
-                    <div class="bounty-header">
-                        <div class="bounty-project">
-                            <span class="project-name">DataMesh</span>
-                            <span class="bounty-urgency low">LOW</span>
-                        </div>
-                        <div class="bounty-reward">
-                            <span class="reward-amount">150</span>
-                            <span class="reward-type">POINTS</span>
-                        </div>
+                <details class="bounty-card" data-category="development">
+                    <summary class="bounty-summary">
+                        <div class="bounty-topline"><span class="bounty-company">Kinship</span><span class="bounty-discipline">Development</span></div>
+                        <h3 class="bounty-title">Build the first version of a better community</h3>
+                        <div class="bounty-summary-footer"><span class="bounty-reward">0.5% equity</span><span class="bounty-expand-label"><span class="bounty-expand-closed">View brief</span><span class="bounty-expand-open">Close brief</span><span class="bounty-plus" aria-hidden="true">+</span></span></div>
+                    </summary>
+                    <div class="bounty-brief">
+                        <p>Help a small team build its first community product. Deliver a working frontend and a clear plan for the next iteration.</p>
+                        <div class="bounty-brief-skills">React / Product / Frontend</div>
+                        <a class="bounty-hunt" href="hunter/index.html?bounty=demo-equity">Hunt bounty</a>
                     </div>
-                    <h3 class="bounty-title">Create Twitter Thread on Launch</h3>
-                    <p class="bounty-description">Write and publish an engaging Twitter thread about our DataMesh v2.0 launch highlighting key features and benefits.</p>
-                    <div class="bounty-tags">
-                        <span class="bounty-tag">Twitter</span>
-                        <span class="bounty-tag">Content</span>
-                        <span class="bounty-tag">Social Media</span>
-                    </div>
-                    <div class="bounty-footer">
-                        <div class="bounty-stats">
-                            <span class="stat-item">
-                                <span class="stat-icon">👤</span>
-                                <span>12 applicants</span>
-                            </span>
-                            <span class="stat-item">
-                                <span class="stat-icon">⏰</span>
-                                <span>7 days left</span>
-                            </span>
-                        </div>
-                        <button class="bounty-claim-btn">CLAIM BOUNTY</button>
-                    </div>
-                </div>
+                </details>
 
-                <div class="bounty-card" data-category="development">
-                    <div class="bounty-header">
-                        <div class="bounty-project">
-                            <span class="project-name">NeonDB</span>
-                            <span class="bounty-urgency high">HIGH</span>
-                        </div>
-                        <div class="bounty-reward">
-                            <span class="reward-amount">$750</span>
-                            <span class="reward-type">USD</span>
-                        </div>
+                <details class="bounty-card" data-category="content">
+                    <summary class="bounty-summary">
+                        <div class="bounty-topline"><span class="bounty-company">Open Shelf</span><span class="bounty-discipline">Content</span></div>
+                        <h3 class="bounty-title">Tell the story behind open knowledge</h3>
+                        <div class="bounty-summary-footer"><span class="bounty-reward">350 USD</span><span class="bounty-expand-label"><span class="bounty-expand-closed">View brief</span><span class="bounty-expand-open">Close brief</span><span class="bounty-plus" aria-hidden="true">+</span></span></div>
+                    </summary>
+                    <div class="bounty-brief">
+                        <p>Write a clear story about an open-knowledge project, with original research and a polished article ready to publish.</p>
+                        <div class="bounty-brief-skills">Writing / Storytelling / Research</div>
+                        <a class="bounty-hunt" href="hunter/index.html?bounty=demo-content">Hunt bounty</a>
                     </div>
-                    <h3 class="bounty-title">Optimize Database Query Performance</h3>
-                    <p class="bounty-description">Optimize complex JOIN queries in PostgreSQL that are causing performance bottlenecks in production environment.</p>
-                    <div class="bounty-tags">
-                        <span class="bounty-tag">PostgreSQL</span>
-                        <span class="bounty-tag">Performance</span>
-                        <span class="bounty-tag">Database</span>
-                    </div>
-                    <div class="bounty-footer">
-                        <div class="bounty-stats">
-                            <span class="stat-item">
-                                <span class="stat-icon">👤</span>
-                                <span>2 applicants</span>
-                            </span>
-                            <span class="stat-item">
-                                <span class="stat-icon">⏰</span>
-                                <span>3 days left</span>
-                            </span>
-                        </div>
-                        <button class="bounty-claim-btn">CLAIM BOUNTY</button>
-                    </div>
-                </div>
+                </details>
 
-                <div class="bounty-card" data-category="development">
-                    <div class="bounty-header">
-                        <div class="bounty-project">
-                            <span class="project-name">SynthWave</span>
-                            <span class="bounty-urgency medium">MEDIUM</span>
-                        </div>
-                        <div class="bounty-reward">
-                            <span class="reward-amount">500</span>
-                            <span class="reward-type">POINTS</span>
-                        </div>
+                <details class="bounty-card" data-category="marketing">
+                    <summary class="bounty-summary">
+                        <div class="bounty-topline"><span class="bounty-company">Relay</span><span class="bounty-discipline">Marketing</span></div>
+                        <h3 class="bounty-title">Help a small team find its first 100 users</h3>
+                        <div class="bounty-summary-footer"><span class="bounty-reward">500 USDC on Base</span><span class="bounty-expand-label"><span class="bounty-expand-closed">View brief</span><span class="bounty-expand-open">Close brief</span><span class="bounty-plus" aria-hidden="true">+</span></span></div>
+                    </summary>
+                    <div class="bounty-brief">
+                        <p>Develop a focused launch plan to help a startup reach its first 100 users, with practical channels and reusable campaign content.</p>
+                        <div class="bounty-brief-skills">Growth / Strategy / Content</div>
+                        <a class="bounty-hunt" href="hunter/index.html?bounty=demo-growth">Hunt bounty</a>
                     </div>
-                    <h3 class="bounty-title">Integrate Spotify API for Music Streaming</h3>
-                    <p class="bounty-description">Implement Spotify Web API integration to enable music streaming and playlist management in our synthwave player.</p>
-                    <div class="bounty-tags">
-                        <span class="bounty-tag">API Integration</span>
-                        <span class="bounty-tag">JavaScript</span>
-                        <span class="bounty-tag">Spotify</span>
-                    </div>
-                    <div class="bounty-footer">
-                        <div class="bounty-stats">
-                            <span class="stat-item">
-                                <span class="stat-icon">👤</span>
-                                <span>6 applicants</span>
-                            </span>
-                            <span class="stat-item">
-                                <span class="stat-icon">⏰</span>
-                                <span>4 days left</span>
-                            </span>
-                        </div>
-                        <button class="bounty-claim-btn">CLAIM BOUNTY</button>
-                    </div>
-                </div>
+                </details>
             </div>
-            <div class="bounties-footer">
-                <button class="btn-secondary large">VIEW ALL BOUNTIES</button>
-            </div>
+            <p class="bounties-preview-note">Sample listings</p>
         </div>
     </section>
 
@@ -582,12 +451,10 @@
     </section>
 
     <!-- Why Join Section -->
-    <section id="why-join" class="why-join">
+    <section id="why-join" class="why-join" aria-labelledby="why-join-title">
         <div class="section-container">
             <div class="why-join-heading-wrapper">
-                <span class="why-join-label">// COMMUNITY PROTOCOL //</span>
-                <h2 class="why-join-title">WHY JOIN LEGYN</h2>
-                <div class="why-join-title-rule"></div>
+                <h2 id="why-join-title" class="why-join-title">Why join Legyn?</h2>
             </div>
             <div class="why-join-content">
                 <div class="why-join-intro">
